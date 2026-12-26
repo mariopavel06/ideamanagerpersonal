@@ -1,0 +1,83 @@
+.hero {
+    width: 100%;
+    padding: 4px 2px 14px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    border-bottom: 1px solid var(--border-faint);
+}
+
+.heroTopRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.workspacePill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-faint);
+    border-radius: 999px;
+}
+
+.statusBadge {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--text-secondary);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+}
+
+.statusActive {
+    color: var(--status-active-text);
+    background-color: var(--status-active-bg);
+    border-color: var(--status-active-border);
+}
+
+.statusPaused {
+    color: var(--status-paused-text);
+    background-color: var(--status-paused-bg);
+    border-color: var(--status-paused-border);
+}
+
+.statusBlocked {
+    color: var(--status-blocked-text);
+    background-color: var(--status-blocked-bg);
+    border-color: var(--status-blocked-border);
+}
+
+.ideaTitle {
+    margin: 2px 0 0;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    overflow-wrap: break-word;
+}
+
+.ideaSummary {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    overflow-wrap: break-word;
+}

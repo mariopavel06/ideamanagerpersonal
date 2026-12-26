@@ -1,0 +1,128 @@
+.wrapper {
+    width: 100%;
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.titleGroup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.iconBox {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-strong);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-faint);
+    border-radius: 10px;
+}
+
+.title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    overflow-wrap: break-word;
+}
+
+.countBadge {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 8px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-faint);
+    border-radius: 999px;
+}
+
+.notesList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.emptyState {
+    margin: 0;
+    padding: 14px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-faint);
+    border-radius: 14px;
+}
+
+.addButton {
+    width: 100%;
+    padding: 12px 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: transparent;
+    border: 1px dashed var(--border-medium);
+    border-radius: 14px;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.addButton:hover {
+    color: var(--text-primary);
+    background-color: var(--surface-elevated);
+    border-style: solid;
+    border-color: var(--border-strong);
+}
+
+.addButton:active {
+    transform: scale(0.985);
+    background-color: var(--surface-hover);
+}
+
+.addButton:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}

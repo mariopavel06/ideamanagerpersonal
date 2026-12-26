@@ -1,49 +1,112 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  /* Background (dark-red ambient wallpaper only) */
+  --bg-page: #050203;
 
-html {
-  height: 100%;
-}
+  /* Pure Black & White UI Surfaces */
+  --surface-card: #000000;
+  --surface-card-elevated: #0a0a0a;
+  --surface-card-hover: #111111;
+  --surface-card-active: #1a1a1a;
+  --surface-subtle: rgba(255, 255, 255, 0.05);
+  --surface-elevated: rgba(255, 255, 255, 0.09);
+  --surface-hover: rgba(255, 255, 255, 0.14);
+  --surface-active: rgba(255, 255, 255, 0.2);
+  --surface-glass-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  --surface-fab: rgba(10, 10, 10, 0.88);
+  --surface-fab-hover: rgba(24, 24, 24, 0.94);
+  --surface-fab-active: rgba(38, 38, 38, 0.96);
+  --surface-modal: rgba(10, 10, 10, 0.95);
+  --backdrop-overlay: rgba(0, 0, 0, 0.76);
+  --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+  /* Pure Black & White Card Tokens */
+  --card-bw-bg: #000000;
+  --card-bw-bg-hover: #111111;
+  --card-bw-bg-active: #1a1a1a;
+  --card-bw-border: rgba(255, 255, 255, 0.24);
+  --card-bw-border-hover: rgba(255, 255, 255, 0.45);
+  --card-bw-border-active: rgba(255, 255, 255, 0.65);
+  --card-bw-divider: rgba(255, 255, 255, 0.14);
+  --card-bw-text: #ffffff;
+  --card-bw-text-muted: rgba(255, 255, 255, 0.55);
+  --card-bw-focus: rgba(255, 255, 255, 0.8);
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Text */
+  --text-primary: #ffffff;
+  --text-strong: rgba(255, 255, 255, 0.94);
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-muted: rgba(255, 255, 255, 0.56);
+  --text-subtle: rgba(255, 255, 255, 0.42);
+  --text-inverse: #000000;
+
+  /* Borders & Highlights */
+  --border-faint: rgba(255, 255, 255, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.24);
+  --border-medium: rgba(255, 255, 255, 0.42);
+  --border-strong: rgba(255, 255, 255, 0.62);
+  --border-focus: rgba(255, 255, 255, 0.75);
+  --focus-ring: rgba(255, 255, 255, 0.8);
+  --highlight-inset: rgba(255, 255, 255, 0.08);
+  --highlight-inset-strong: rgba(255, 255, 255, 0.16);
+
+  /* Primary Monochrome Accent */
+  --accent-primary: #ffffff;
+  --accent-primary-hover: rgba(255, 255, 255, 0.88);
+  --accent-primary-active: rgba(255, 255, 255, 0.78);
+
+  /* Semantic Status Colors */
+  --status-active-text: #4ade80;
+  --status-active-bg: rgba(74, 222, 128, 0.12);
+  --status-active-border: rgba(74, 222, 128, 0.35);
+
+  --status-paused-text: #facc15;
+  --status-paused-bg: rgba(250, 204, 21, 0.12);
+  --status-paused-border: rgba(250, 204, 21, 0.35);
+
+  --status-blocked-text: #f87171;
+  --status-blocked-bg: rgba(248, 113, 113, 0.12);
+  --status-blocked-border: rgba(248, 113, 113, 0.35);
+
+  /* Error Feedback */
+  --error-text: #fecaca;
+  --error-bg: rgba(220, 38, 38, 0.14);
+  --error-border: rgba(248, 113, 113, 0.38);
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
   margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+  color-scheme: dark;
+  font-family: var(--font-sans);
+
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--bg-page);
+  background-image: url("/bg-crimson.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-}

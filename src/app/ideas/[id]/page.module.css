@@ -1,0 +1,71 @@
+.page {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+}
+
+.container {
+    margin: 16px 12px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.backLink {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.backLink:hover {
+    color: var(--text-primary);
+    background-color: var(--surface-hover);
+    border-color: var(--border-medium);
+}
+
+.backLink:active {
+    transform: scale(0.96);
+}
+
+.backLink:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.categoriesStack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.stateCard {
+    width: 100%;
+    padding: 16px;
+
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+}
+
+.stateMessage {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-muted);
+}

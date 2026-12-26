@@ -1,0 +1,143 @@
+.page {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+}
+
+.container {
+    margin: 16px 12px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.shimmer {
+    border-radius: 8px;
+    background: linear-gradient(
+        90deg,
+        var(--surface-subtle) 25%,
+        var(--surface-hover) 50%,
+        var(--surface-subtle) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.backSkeleton {
+    width: 104px;
+    height: 36px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+}
+
+.counterSkeleton,
+.wrapperSkeleton {
+    width: 100%;
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--card-shadow);
+}
+
+.heroSkeleton {
+    width: 100%;
+    padding: 4px 2px 14px;
+    border-bottom: 1px solid var(--border-faint);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.heroTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.pillSkeleton {
+    height: 24px;
+    width: 130px;
+    border-radius: 999px;
+}
+
+.badgeSkeleton {
+    height: 24px;
+    width: 66px;
+    border-radius: 999px;
+}
+
+.titleSkeleton {
+    height: 30px;
+    width: 68%;
+}
+
+.summaryLine {
+    height: 16px;
+    width: 92%;
+}
+
+.summaryLineShort {
+    height: 16px;
+    width: 60%;
+}
+
+.counterGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.counterSkeleton {
+    height: 52px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.counterLabelSkeleton {
+    height: 16px;
+    width: 60%;
+}
+
+.counterNumSkeleton {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+}
+
+.wrapperSkeleton {
+    padding: 16px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.wrapperHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wrapperTitleSkeleton {
+    height: 22px;
+    width: 42%;
+}
+
+.noteCardSkeleton {
+    height: 112px;
+    border-radius: 16px;
+    background-color: var(--card-bw-bg);
+    border: 1px solid var(--card-bw-border);
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}

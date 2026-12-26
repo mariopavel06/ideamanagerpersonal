@@ -1,0 +1,94 @@
+.card {
+    width: 100%;
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background-color: var(--card-bw-bg);
+    border: 1px solid var(--card-bw-border);
+    border-radius: 16px;
+}
+
+.topRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.tickButton,
+.deleteButton {
+    padding: 4px;
+    margin: -4px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.tickButton:hover,
+.deleteButton:hover {
+    background-color: var(--card-bw-bg-active);
+}
+
+.tickButton:active,
+.deleteButton:active {
+    transform: scale(0.92);
+}
+
+.tickButton:focus-visible,
+.deleteButton:focus-visible {
+    outline: 2px solid var(--card-bw-focus);
+    outline-offset: 2px;
+}
+
+.tickDone {
+    color: var(--status-active-text);
+    transition: color 0.2s ease;
+}
+
+.tickPending {
+    color: var(--card-bw-text-muted);
+    transition: color 0.2s ease;
+}
+
+.deleteButton {
+    color: var(--card-bw-text-muted);
+}
+
+.deleteButton:hover {
+    color: var(--card-bw-text);
+}
+
+.content {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--card-bw-text);
+    overflow-wrap: break-word;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--card-bw-divider);
+
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--card-bw-text-muted);
+}

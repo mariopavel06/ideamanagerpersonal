@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glowTopRight" cx="88%" cy="10%" r="58%">
+      <stop offset="0%" stop-color="#8c1629" stop-opacity="0.34" />
+      <stop offset="45%" stop-color="#4d0a16" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#050203" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glowBottomLeft" cx="12%" cy="90%" r="60%">
+      <stop offset="0%" stop-color="#781122" stop-opacity="0.3" />
+      <stop offset="48%" stop-color="#3c0711" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#050203" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glowCenterSoft" cx="55%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#5e0d1c" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#050203" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="arcStrokeA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c92a42" stop-opacity="0" />
+      <stop offset="50%" stop-color="#c92a42" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#c92a42" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="arcStrokeB" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9e1b2e" stop-opacity="0" />
+      <stop offset="50%" stop-color="#b82238" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#9e1b2e" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="1600" fill="#050203" />
+  <rect width="1200" height="1600" fill="url(#glowTopRight)" />
+  <rect width="1200" height="1600" fill="url(#glowBottomLeft)" />
+  <rect width="1200" height="1600" fill="url(#glowCenterSoft)" />
+
+  <g fill="none" stroke-linecap="round">
+    <path
+      d="M 420 -80 C 620 220, 920 260, 1280 540"
+      stroke="url(#arcStrokeA)"
+      stroke-width="1.5"
+    />
+    <path
+      d="M 520 -120 C 710 170, 980 210, 1320 460"
+      stroke="url(#arcStrokeA)"
+      stroke-width="1"
+      opacity="0.65"
+    />
+    <path
+      d="M -120 1040 C 240 1220, 520 1320, 860 1680"
+      stroke="url(#arcStrokeB)"
+      stroke-width="1.5"
+    />
+    <path
+      d="M -160 1140 C 180 1310, 440 1400, 740 1700"
+      stroke="url(#arcStrokeB)"
+      stroke-width="1"
+      opacity="0.65"
+    />
+  </g>
+</svg>

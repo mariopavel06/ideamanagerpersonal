@@ -1,0 +1,97 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.counterCard {
+    width: 100%;
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    font-family: inherit;
+    text-align: left;
+    color: var(--text-strong);
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    box-shadow: var(--card-shadow);
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.counterCard:hover {
+    background-color: var(--surface-card-hover);
+    border-color: var(--border-medium);
+}
+
+.counterCard:active {
+    transform: scale(0.97);
+}
+
+.counterCard:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.counterCardSelected {
+    background-color: var(--surface-card-active);
+    border-color: var(--border-strong);
+}
+
+.leftGroup {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.iconBox {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-strong);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-faint);
+    border-radius: 9px;
+}
+
+.name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-strong);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.countBadge {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: var(--surface-elevated);
+    border-radius: 999px;
+}
