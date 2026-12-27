@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-import { supabase } from "../../../lib/supabase";
+import { createClient } from "../../../lib/supabase/server";
 import Header from "../../components/Header";
 import IdeaDetailClient from "./IdeaDetailClient";
 import type { IdeaDetail } from "./types";
@@ -13,6 +13,7 @@ export default async function IdeaDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("ideas")
