@@ -41,8 +41,9 @@ export async function updateSession(request: NextRequest) {
 
   const isLoginRoute = request.nextUrl.pathname.startsWith("/login");
   const isAuthRoute = request.nextUrl.pathname.startsWith("/auth");
+  const isMcpRoute = request.nextUrl.pathname.startsWith("/api/mcp");
 
-  if (!user && !isLoginRoute && !isAuthRoute) {
+  if (!user && !isLoginRoute && !isAuthRoute && !isMcpRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
