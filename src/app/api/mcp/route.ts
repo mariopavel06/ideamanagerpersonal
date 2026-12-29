@@ -188,14 +188,19 @@ const mcpHandler = createMcpHandler(
             .string()
             .min(1)
             .describe("Category name (case-insensitive, e.g. 'Social')"),
-          content: z.string().min(1).describe("Text of the sub-idea or note"),
+          title: z
+            .string()
+            .optional()
+            .describe("Optional short title for the sub-idea"),
+          content: z.string().min(1).describe("Summary/text of the sub-idea"),
         }),
       },
-      async ({ ideaId, categoryName, content }) => {
+      async ({ ideaId, categoryName, title, content }) => {
         try {
           const result = await addNoteToIdeaCategory({
             ideaId,
             categoryName,
+            title,
             content,
           });
           return okResult(result);

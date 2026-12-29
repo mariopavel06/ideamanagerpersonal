@@ -18,8 +18,14 @@
     gap: 12px;
 }
 
+.topActions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .tickButton,
-.deleteButton {
+.actionButton {
     padding: 4px;
     margin: -4px;
 
@@ -38,18 +44,22 @@
         transform 0.15s ease;
 }
 
+.topActions .actionButton {
+    margin: 0;
+}
+
 .tickButton:hover,
-.deleteButton:hover {
+.actionButton:hover {
     background-color: var(--card-bw-bg-active);
 }
 
 .tickButton:active,
-.deleteButton:active {
+.actionButton:active {
     transform: scale(0.92);
 }
 
 .tickButton:focus-visible,
-.deleteButton:focus-visible {
+.actionButton:focus-visible {
     outline: 2px solid var(--card-bw-focus);
     outline-offset: 2px;
 }
@@ -64,12 +74,27 @@
     transition: color 0.2s ease;
 }
 
-.deleteButton {
+.actionButton {
     color: var(--card-bw-text-muted);
 }
 
-.deleteButton:hover {
+.actionButton:hover {
     color: var(--card-bw-text);
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--card-bw-text);
+    overflow-wrap: break-word;
 }
 
 .content {
@@ -79,6 +104,132 @@
     line-height: 1.45;
     color: var(--card-bw-text);
     overflow-wrap: break-word;
+}
+
+.contentWithTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    overflow-wrap: break-word;
+}
+
+.editForm {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.titleInput,
+.contentTextarea {
+    width: 100%;
+    padding: 9px 11px;
+
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--card-bw-text);
+
+    background-color: var(--surface-card-elevated);
+    border: 1px solid var(--card-bw-border);
+    border-radius: 10px;
+    outline: none;
+
+    transition: border-color 0.2s ease;
+}
+
+.titleInput {
+    font-weight: 600;
+}
+
+.contentTextarea {
+    resize: vertical;
+    min-height: 70px;
+    line-height: 1.45;
+}
+
+.titleInput::placeholder,
+.contentTextarea::placeholder {
+    color: var(--text-subtle);
+    font-weight: 400;
+}
+
+.titleInput:focus,
+.contentTextarea:focus {
+    border-color: var(--card-bw-border-active);
+}
+
+.errorMessage {
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: var(--error-text);
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-radius: 10px;
+}
+
+.editActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.cancelButton,
+.saveButton {
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 9px;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        opacity 0.2s ease,
+        transform 0.15s ease;
+}
+
+.cancelButton {
+    color: var(--text-secondary);
+    background-color: var(--card-bw-bg);
+    border: 1px solid var(--card-bw-border);
+}
+
+.cancelButton:hover:not(:disabled) {
+    color: var(--card-bw-text);
+    background-color: var(--card-bw-bg-hover);
+    border-color: var(--card-bw-border-hover);
+}
+
+.saveButton {
+    color: var(--text-inverse);
+    background-color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+}
+
+.saveButton:hover:not(:disabled) {
+    background-color: var(--accent-primary-hover);
+}
+
+.cancelButton:active:not(:disabled),
+.saveButton:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.cancelButton:disabled,
+.saveButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.cancelButton:focus-visible,
+.saveButton:focus-visible {
+    outline: 2px solid var(--card-bw-focus);
+    outline-offset: 2px;
 }
 
 .footer {

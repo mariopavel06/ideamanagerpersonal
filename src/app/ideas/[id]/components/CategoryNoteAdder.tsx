@@ -8,7 +8,7 @@ function getCategoryPlaceholder(categoryName: string): string {
   const normalized = categoryName.trim().toLowerCase();
 
   if (normalized.includes("social")) {
-    return "Add a Social idea (e.g. post, reel, campaign)...";
+    return "Summary for this Social idea (e.g. post, reel, campaign)...";
   }
 
   if (
@@ -16,23 +16,26 @@ function getCategoryPlaceholder(categoryName: string): string {
     normalized.includes("money") ||
     normalized.includes("budget")
   ) {
-    return "Add a Financial idea (e.g. pricing, revenue, budget)...";
+    return "Summary for this Financial idea (e.g. pricing, revenue, budget)...";
   }
 
   if (normalized.includes("collab") || normalized.includes("team")) {
-    return "Add a Collaboration idea (e.g. partner, creator, outreach)...";
+    return "Summary for this Collaboration idea (e.g. partner, outreach)...";
   }
 
   if (normalized.includes("improv") || normalized.includes("future")) {
-    return "Add a Future Improvement idea (e.g. feature, upgrade)...";
+    return "Summary for this Future Improvement (e.g. feature, upgrade)...";
   }
 
-  return `Add a ${categoryName} idea...`;
+  return `Summary for this ${categoryName} idea...`;
 }
 
 interface CategoryNoteAdderProps {
   categoryName: string;
-  onAdd: (content: string) => Promise<string | null>;
+  onAdd: (input: {
+    title: string | null;
+    content: string;
+  }) => Promise<string | null>;
   onCancel: () => void;
 }
 
@@ -41,23 +44,27 @@ export default function CategoryNoteAdder({
   onAdd,
   onCancel,
 }: CategoryNoteAdderProps) {
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const titleInputRef = useRef<HTMLInputElement>(null);
+  const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    textareaRef.current?.focus();
+    titleInputRef.current?.focus();
   }, []);
 
   const submitNote = async () => {
-    const trimmed = content.trim();
-    if (!trimmed || isSubmitting) return;
+    const trimmedContent = content.trim();
+    if (!trimmedContent || isSubmitting) return;
 
     setIsSubmitting(true);
     setErrorMessage(null);
 
-    const error = await onAdd(trimmed);
+    const error = await onAdd({
+      title: title.trim() || null,
+      content: trimmedContent,
+    });
 
     if (error) {
       setErrorMessage(error);
@@ -65,6 +72,7 @@ export default function CategoryNoteAdder({
       return;
     }
 
+    setTitle("");
     setContent("");
     setIsSubmitting(false);
     onCancel();
@@ -77,12 +85,28 @@ export default function CategoryNoteAdder({
 
   return (
     <form className={styles.composer} onSubmit={handleSubmit}>
+      <input
+        ref={titleInputRef}
+        type="text"
+        className={styles.titleInput}
+        placeholder="Title (optional)"
+        aria-label={`New ${categoryName} idea title`}
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            if (!isSubmitting) onCancel();
+          }
+        }}
+        disabled={isSubmitting}
+      />
+
       <textarea
-        ref={textareaRef}
         rows={3}
         className={styles.textarea}
         placeholder={getCategoryPlaceholder(categoryName)}
-        aria-label={`New ${categoryName} idea`}
+        aria-label={`New ${categoryName} idea summary`}
         value={content}
         onChange={(e) => setContent(e.target.value)}
         onKeyDown={(e) => {
@@ -95,6 +119,7 @@ export default function CategoryNoteAdder({
           }
         }}
         disabled={isSubmitting}
+        required
       />
 
       {errorMessage && (

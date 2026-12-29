@@ -133,6 +133,118 @@
     color: var(--text-subtle);
 }
 
+.iconPickerRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.iconPreviewBox {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--card-bw-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.iconPreviewBox:hover:not(:disabled) {
+    border-color: var(--border-medium);
+    background-color: var(--card-bw-bg-hover);
+}
+
+.iconPreviewBox:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.iconPreviewBox:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.iconPreviewImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.iconPlaceholder {
+    color: var(--text-subtle);
+}
+
+.iconPickerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.iconActionButton,
+.iconRemoveButton {
+    height: 36px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.iconActionButton {
+    padding: 0 12px;
+}
+
+.iconRemoveButton {
+    width: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.iconActionButton:hover:not(:disabled),
+.iconRemoveButton:hover:not(:disabled) {
+    color: var(--text-primary);
+    background-color: var(--surface-hover);
+    border-color: var(--border-medium);
+}
+
+.iconActionButton:active:not(:disabled),
+.iconRemoveButton:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.iconActionButton:focus-visible,
+.iconRemoveButton:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.hiddenFileInput {
+    display: none;
+}
+
 .input,
 .textarea,
 .customCategoryInput {

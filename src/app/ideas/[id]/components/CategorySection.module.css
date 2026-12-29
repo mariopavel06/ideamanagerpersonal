@@ -67,6 +67,82 @@
     border-radius: 999px;
 }
 
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.iconActionButton {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-muted);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.iconActionButton:hover {
+    color: var(--text-primary);
+    background-color: var(--surface-elevated);
+    border-color: var(--border-faint);
+}
+
+.iconActionButton:active {
+    transform: scale(0.92);
+}
+
+.iconActionButton:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.confirmDeleteButton {
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-inverse);
+    background-color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    border-radius: 8px;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.confirmDeleteButton:hover {
+    background-color: var(--accent-primary-hover);
+}
+
+.confirmDeleteButton:active {
+    transform: scale(0.95);
+    background-color: var(--accent-primary-active);
+}
+
+.confirmDeleteButton:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
 .notesList {
     display: flex;
     flex-direction: column;

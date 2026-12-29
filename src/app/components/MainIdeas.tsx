@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { supabase } from "../../lib/supabase";
+import { removeIdeaIconObject } from "../../lib/idea-icons";
 
 import IdeaCard from "./IdeaCard";
 
@@ -12,6 +13,7 @@ interface Idea {
   id: string;
   title: string;
   summary: string | null;
+  icon_path: string | null;
   status: "active" | "paused" | "blocked" | "archived";
   created_at: string;
   updated_at: string;
@@ -48,6 +50,24 @@ export default function MainIdeas() {
     };
   }, []);
 
+  const handleDeleteIdea = async (ideaId: string) => {
+    const previousIdeas = ideas;
+    const targetIdea = ideas.find((idea) => idea.id === ideaId);
+    setIdeas((prev) => prev.filter((idea) => idea.id !== ideaId));
+
+    const { error } = await supabase.from("ideas").delete().eq("id", ideaId);
+
+    if (error) {
+      console.error("Error deleting idea:", error.message);
+      setIdeas(previousIdeas);
+      return;
+    }
+
+    if (targetIdea?.icon_path) {
+      await removeIdeaIconObject(targetIdea.icon_path);
+    }
+  };
+
   if (loading) {
     return (
       <section
@@ -74,7 +94,13 @@ export default function MainIdeas() {
   return (
     <section className={styles.mainIdeas}>
       {ideas.map((idea) => (
-        <IdeaCard key={idea.id} id={idea.id} text={idea.title} />
+        <IdeaCard
+          key={idea.id}
+          id={idea.id}
+          text={idea.title}
+          iconPath={idea.icon_path}
+          onDelete={handleDeleteIdea}
+        />
       ))}
     </section>
   );

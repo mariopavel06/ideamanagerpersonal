@@ -3,6 +3,7 @@ export type IdeaStatus = "active" | "paused" | "blocked" | "archived";
 export interface IdeaNote {
   id: string;
   category_id: string;
+  title: string | null;
   content: string;
   is_done: boolean;
   position: number;
@@ -23,6 +24,7 @@ export interface IdeaDetail {
   id: string;
   title: string;
   summary: string | null;
+  icon_path: string | null;
   status: IdeaStatus;
   created_at: string;
   updated_at: string;

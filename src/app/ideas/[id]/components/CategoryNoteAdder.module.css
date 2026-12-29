@@ -11,9 +11,9 @@
     border-radius: 16px;
 }
 
+.titleInput,
 .textarea {
     width: 100%;
-    min-height: 76px;
     padding: 10px 12px;
 
     font-family: inherit;
@@ -26,21 +26,33 @@
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
     outline: none;
-    resize: vertical;
 
     transition:
         border-color 0.2s ease,
         box-shadow 0.2s ease;
 }
 
-.textarea::placeholder {
-    color: var(--text-subtle);
+.titleInput {
+    font-weight: 600;
 }
 
+.textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.titleInput::placeholder,
+.textarea::placeholder {
+    color: var(--text-subtle);
+    font-weight: 400;
+}
+
+.titleInput:hover,
 .textarea:hover {
     border-color: var(--border-medium);
 }
 
+.titleInput:focus,
 .textarea:focus {
     border-color: var(--border-focus);
     box-shadow: 0 0 0 3px var(--surface-subtle);

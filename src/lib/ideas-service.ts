@@ -237,6 +237,7 @@ export async function addCategoryToIdea(input: {
 export async function addNoteToIdeaCategory(input: {
   ideaId: string;
   categoryName: string;
+  title?: string;
   content: string;
 }) {
   const supabase = createAdminClient();
@@ -276,10 +277,11 @@ export async function addNoteToIdeaCategory(input: {
     .from("idea_notes")
     .insert({
       category_id: match.id,
+      title: input.title?.trim() || null,
       content: trimmedContent,
       position: nextPosition,
     })
-    .select("id, category_id, content, is_done, position, created_at")
+    .select("id, category_id, title, content, is_done, position, created_at")
     .single();
 
   if (noteError || !note) {

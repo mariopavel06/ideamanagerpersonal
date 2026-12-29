@@ -1,10 +1,15 @@
 "use client";
 
-import { SubmitEvent, useEffect, useRef, useState } from "react";
+import { ChangeEvent, SubmitEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Lightbulb, Plus, X } from "lucide-react";
+import { Check, ImagePlus, Lightbulb, Plus, Trash2, X } from "lucide-react";
 
 import { supabase } from "../../lib/supabase";
+import {
+  ICON_ACCEPT,
+  uploadIdeaIcon,
+  validateIconFile,
+} from "../../lib/idea-icons";
 import styles from "./IdeaAdder.module.css";
 
 const DEFAULT_CATEGORIES = [
@@ -23,9 +28,12 @@ export default function IdeaAdder({ isOpen, onClose }: IdeaAdderProps) {
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const categoryInputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
+  const [iconFile, setIconFile] = useState<File | null>(null);
+  const [iconPreviewUrl, setIconPreviewUrl] = useState<string | null>(null);
   const [categories, setCategories] = useState<string[]>(DEFAULT_CATEGORIES);
   const [isAddingCategory, setIsAddingCategory] = useState(false);
   const [customCategory, setCustomCategory] = useState("");
@@ -50,9 +58,49 @@ export default function IdeaAdder({ isOpen, onClose }: IdeaAdderProps) {
     }
   }, [isAddingCategory]);
 
+  useEffect(() => {
+    return () => {
+      if (iconPreviewUrl) {
+        URL.revokeObjectURL(iconPreviewUrl);
+      }
+    };
+  }, [iconPreviewUrl]);
+
+  const clearSelectedIcon = () => {
+    if (iconPreviewUrl) {
+      URL.revokeObjectURL(iconPreviewUrl);
+    }
+    setIconFile(null);
+    setIconPreviewUrl(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+  const handleIconChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const validationError = validateIconFile(file);
+    if (validationError) {
+      setErrorMessage(validationError);
+      e.target.value = "";
+      return;
+    }
+
+    if (iconPreviewUrl) {
+      URL.revokeObjectURL(iconPreviewUrl);
+    }
+
+    setErrorMessage(null);
+    setIconFile(file);
+    setIconPreviewUrl(URL.createObjectURL(file));
+  };
+
   const resetForm = () => {
     setTitle("");
     setSummary("");
+    clearSelectedIcon();
     setCategories(DEFAULT_CATEGORIES);
     setIsAddingCategory(false);
     setCustomCategory("");
@@ -149,6 +197,15 @@ export default function IdeaAdder({ isOpen, onClose }: IdeaAdderProps) {
       }
     }
 
+    if (iconFile) {
+      try {
+        await uploadIdeaIcon(createdIdea.id, iconFile);
+      } catch (uploadErr) {
+        console.error("Error uploading idea icon:", uploadErr);
+        // Idea and categories already succeeded; proceed to the idea page where icon can be retried
+      }
+    }
+
     setIsSubmitting(false);
     resetForm();
     onClose();
@@ -185,6 +242,69 @@ export default function IdeaAdder({ isOpen, onClose }: IdeaAdderProps) {
         </div>
 
         <form className={styles.form} onSubmit={handleSubmit}>
+          <div className={styles.field}>
+            <span className={styles.label}>
+              Icon <span className={styles.optional}>(optional)</span>
+            </span>
+            <div className={styles.iconPickerRow}>
+              <button
+                type="button"
+                className={styles.iconPreviewBox}
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isSubmitting}
+                aria-label={iconPreviewUrl ? "Change icon" : "Upload icon"}
+              >
+                {iconPreviewUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={iconPreviewUrl}
+                    alt="Selected idea icon preview"
+                    width={54}
+                    height={54}
+                    className={styles.iconPreviewImage}
+                  />
+                ) : (
+                  <ImagePlus
+                    size={22}
+                    strokeWidth={1.75}
+                    className={styles.iconPlaceholder}
+                  />
+                )}
+              </button>
+
+              <div className={styles.iconPickerActions}>
+                <button
+                  type="button"
+                  className={styles.iconActionButton}
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isSubmitting}
+                >
+                  {iconPreviewUrl ? "Change icon" : "Upload icon"}
+                </button>
+                {iconPreviewUrl && (
+                  <button
+                    type="button"
+                    className={styles.iconRemoveButton}
+                    onClick={clearSelectedIcon}
+                    disabled={isSubmitting}
+                    aria-label="Remove selected icon"
+                  >
+                    <Trash2 size={15} strokeWidth={2} />
+                  </button>
+                )}
+              </div>
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept={ICON_ACCEPT}
+                className={styles.hiddenFileInput}
+                onChange={handleIconChange}
+                disabled={isSubmitting}
+              />
+            </div>
+          </div>
+
           <div className={styles.field}>
             <label htmlFor="idea-title" className={styles.label}>
               Title
