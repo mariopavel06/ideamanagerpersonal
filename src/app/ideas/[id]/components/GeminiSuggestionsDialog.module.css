@@ -1,0 +1,290 @@
+.dialog {
+    width: min(92vw, 480px);
+    max-width: none;
+    max-height: 88dvh;
+    padding: 0;
+    margin: auto;
+
+    color: var(--card-bw-text);
+    background-color: var(--surface-modal);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid var(--card-bw-border);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    outline: none;
+    overflow: hidden;
+
+    font-family: var(--font-sans);
+}
+
+.dialog[open] {
+    animation: dialogIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dialog::backdrop {
+    background-color: var(--backdrop-overlay);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: backdropIn 0.18s ease;
+}
+
+.content {
+    width: 100%;
+    max-height: 88dvh;
+    overflow-y: auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--card-bw-divider);
+}
+
+.titleGroup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.geminiIcon {
+    display: block;
+    object-fit: contain;
+}
+
+.title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--card-bw-text);
+}
+
+.closeButton {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--card-bw-text-muted);
+    background-color: var(--card-bw-bg);
+    border: 1px solid var(--card-bw-border);
+    border-radius: 10px;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.closeButton:hover {
+    color: var(--card-bw-text);
+    background-color: var(--card-bw-bg-hover);
+    border-color: var(--card-bw-border-hover);
+}
+
+.closeButton:active {
+    transform: scale(0.93);
+}
+
+.closeButton:focus-visible {
+    outline: 2px solid var(--card-bw-focus);
+    outline-offset: 2px;
+}
+
+.replyText {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.suggestionsList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.suggestionCard {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    background-color: var(--card-bw-bg);
+    border: 1px solid var(--card-bw-border);
+    border-radius: 16px;
+}
+
+.suggestionTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.categoryPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--card-bw-divider);
+    border-radius: 999px;
+}
+
+.toggleButton {
+    padding: 6px 12px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-inverse);
+    background-color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    border-radius: 999px;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        opacity 0.2s ease,
+        transform 0.15s ease;
+}
+
+.toggleButton:hover:not(:disabled) {
+    background-color: var(--accent-primary-hover);
+    border-color: var(--accent-primary-hover);
+}
+
+.toggleButton:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.toggleButtonAdded {
+    color: var(--status-active-text);
+    background-color: var(--status-active-bg);
+    border-color: var(--status-active-border);
+}
+
+.toggleButtonAdded:hover:not(:disabled) {
+    color: var(--status-active-text);
+    background-color: var(--surface-card-active);
+    border-color: var(--status-active-text);
+}
+
+.toggleButton:disabled {
+    opacity: 0.45;
+    cursor: wait;
+}
+
+.toggleButton:focus-visible {
+    outline: 2px solid var(--card-bw-focus);
+    outline-offset: 2px;
+}
+
+.suggestionTitle {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--card-bw-text);
+}
+
+.suggestionSummary {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.errorMessage {
+    margin: 0;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: var(--error-text);
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-radius: 10px;
+}
+
+.footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 4px;
+}
+
+.doneButton {
+    padding: 9px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--card-bw-text);
+    background-color: var(--card-bw-bg);
+    border: 1px solid var(--card-bw-border);
+    border-radius: 12px;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.doneButton:hover {
+    background-color: var(--card-bw-bg-hover);
+    border-color: var(--card-bw-border-hover);
+}
+
+.doneButton:active {
+    transform: scale(0.96);
+}
+
+.doneButton:focus-visible {
+    outline: 2px solid var(--card-bw-focus);
+    outline-offset: 2px;
+}
+
+@keyframes dialogIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes backdropIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}

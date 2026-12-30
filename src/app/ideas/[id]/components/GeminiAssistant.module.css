@@ -1,0 +1,335 @@
+.wrapper {
+    width: 100%;
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    background-color: var(--card-bw-bg);
+    border: 1px solid var(--card-bw-border);
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    font-family: var(--font-sans);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.titleGroup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.iconBox {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--card-bw-divider);
+    border-radius: 10px;
+}
+
+.geminiIcon {
+    display: block;
+    object-fit: contain;
+}
+
+.title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--card-bw-text);
+}
+
+.headerControls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.languageSwitch {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    background-color: var(--surface-card-elevated);
+    border: 1px solid var(--card-bw-border);
+    border-radius: 999px;
+}
+
+.langOption {
+    padding: 3px 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--card-bw-text-muted);
+    background-color: transparent;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.langOption:hover:not(:disabled) {
+    color: var(--card-bw-text);
+}
+
+.langOptionActive {
+    color: var(--text-inverse);
+    background-color: var(--accent-primary);
+}
+
+.langOptionActive:hover:not(:disabled) {
+    color: var(--text-inverse);
+}
+
+.langOption:focus-visible {
+    outline: 2px solid var(--card-bw-focus);
+    outline-offset: 1px;
+}
+
+.scopeBadge {
+    padding: 4px 10px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--card-bw-divider);
+    border-radius: 999px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+}
+
+.categorySelector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.categoryPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: var(--surface-card-elevated);
+    border: 1px solid var(--card-bw-border);
+    border-radius: 999px;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.categoryPill:hover:not(:disabled) {
+    color: var(--card-bw-text);
+    background-color: var(--card-bw-bg-hover);
+    border-color: var(--card-bw-border-hover);
+}
+
+.categoryPill:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.categoryPill:focus-visible {
+    outline: 2px solid var(--card-bw-focus);
+    outline-offset: 2px;
+}
+
+.categoryPillActive {
+    color: var(--text-inverse);
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.categoryPillActive:hover:not(:disabled) {
+    color: var(--text-inverse);
+    background-color: var(--accent-primary-hover);
+    border-color: var(--accent-primary-hover);
+}
+
+.inputRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--card-bw-text);
+
+    background-color: var(--surface-card-elevated);
+    border: 1px solid var(--card-bw-border);
+    border-radius: 12px;
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.input::placeholder {
+    color: var(--text-subtle);
+    font-weight: 400;
+}
+
+.input:hover:not(:disabled) {
+    border-color: var(--card-bw-border-hover);
+}
+
+.input:focus {
+    background-color: var(--card-bw-bg-hover);
+    border-color: var(--card-bw-border-active);
+    box-shadow: 0 0 0 3px var(--surface-subtle);
+}
+
+.submitButton {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-inverse);
+    background-color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    border-radius: 12px;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease,
+        transform 0.15s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+    background-color: var(--accent-primary-hover);
+}
+
+.submitButton:active:not(:disabled) {
+    transform: scale(0.94);
+    background-color: var(--accent-primary-active);
+}
+
+.submitButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.submitButton:focus-visible {
+    outline: 2px solid var(--card-bw-focus);
+    outline-offset: 2px;
+}
+
+.errorMessage {
+    margin: 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--error-text);
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-radius: 10px;
+}
+
+.spin {
+    animation: spin 0.9s linear infinite;
+}
+
+.reopenButton {
+    align-self: flex-start;
+    padding: 7px 12px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: var(--surface-card-elevated);
+    border: 1px solid var(--card-bw-border);
+    border-radius: 10px;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.reopenButton:hover {
+    color: var(--card-bw-text);
+    background-color: var(--card-bw-bg-hover);
+    border-color: var(--card-bw-border-hover);
+}
+
+.reopenButton:active {
+    transform: scale(0.96);
+}
+
+.reopenButton:focus-visible {
+    outline: 2px solid var(--card-bw-focus);
+    outline-offset: 2px;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
